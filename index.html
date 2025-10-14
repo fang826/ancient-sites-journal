@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>古迹寻址 — 时空折叠的旅行手帐</title>
+  <!-- 引入字体资源 -->
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+  <!-- 引入CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 手帐容器：所有页面都在这里 -->
+  <div class="journal-container">
+    <!-- 1. 封面页 -->
+    <div class="page cover-page active">
+      <div class="cover-content">
+        <h1>古迹寻址</h1>
+        <p>— 十迹流转，手帐藏时 —</p>
+        <button class="next-btn">开始探索 →</button>
+      </div>
+    </div>
+
+<!-- 2. 目录页（第2个页面） -->
+<div class="page catalog-page">
+  <div class="catalog-content">
+    <h2>目录</h2>
+    <ul class="site-list">
+      <!-- 新增：中国十大古迹列表 -->
+      <li data-page="dunhuang">
+        <span>1. 敦煌莫高窟</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="bingmayong">
+        <span>2. 西安兵马俑</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="greatwall">
+        <span>3. 万里长城</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="forbidden">
+        <span>4. 北京故宫</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="potala">
+        <span>5. 布达拉宫</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="huangshan">
+        <span>6. 黄山</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="西湖">
+        <span>7. 杭州西湖</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="suzhou">
+        <span>8. 苏州园林</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="shaolin">
+        <span>9. 少林寺</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+      <li data-page="jiuzhaigou">
+        <span>10. 九寨沟</span>
+        <img src="images/pin.png" class="pin-icon">
+      </li>
+    </ul>
+  </div>
+</div>
+<div class="page site-page dunhuang-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/dunhuang-history.jpg" class="history-img" alt="敦煌莫高窟历史复原图">
+      <img src="images/dunhuang-history1.jpg" class="modern-img" alt="敦煌莫高窟现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是敦煌莫高窟的老照片，能看到崖壁上的洞窟与建筑带着岁月的古朴；第二张是如今莫高窟的航拍图，绿树环绕，建筑更显庄严。</p>
+      <p>从过去到现在，莫高窟如一位老者，在时光里静静伫立，洞窟里的壁画与雕塑，承载着无数匠人的心血与文明的璀璨，见证着历史的变迁，也让每一个凝望它的人，都能感受到跨越千年的艺术与信仰力量，被这份文明的传承深深触动。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>敦煌莫高窟 <span class="year">公元366年</span></h2>
+    <p class="description">
+      莫高窟俗称千佛洞，坐落在河西走廊西端的敦煌。它始建于前秦宣昭帝苻坚时期，后历经北朝、隋朝、唐朝、五代十国、西夏、元朝等历代的兴建，形成巨大的规模，有洞窟735个，壁画4.5万平方米、泥质彩塑2415尊，是世界上现存规模最大、内容最丰富的佛教艺术地。
+    </p>
+    <p class="description">
+      1961年，莫高窟被列为第一批全国重点文物保护单位；1987年被列为世界文化遗产，以“墙壁上的博物馆”闻名世界。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page bingmayong-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/bingmayong-history.jpg" class="history-img" alt="兵马俑历史复原图">
+      <img src="images/bingmayong-modern.jpg" class="modern-img" alt="兵马俑现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是刚出土时带着鲜活色彩与泥土印记的它们。第二张是秦始皇帝陵博物院里阵列威严的兵马俑。</p>
+      <p>从刚出土时如从时光深处苏醒，带着千年前的色彩与温度，
+        到如今以严整阵列诉说秦军军威，每一尊兵马俑都是历史的使者，
+        跨越千年，让我们触摸到秦代的工艺与雄心，在古今对望中，被文明传承的力量深深触动。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>西安兵马俑 <span class="year">公元前246年</span></h2>
+    <p class="description">
+      秦始皇陵兵马俑位于陕西省西安市临潼区，是秦始皇陵的陪葬坑，被誉为“世界第八大奇迹”。兵马俑由战车、战马、士兵组成，共计8000余件，均为真人大小，面部表情、服饰细节各不相同，是中国古代雕塑艺术的巅峰之作。
+    </p>
+    <p class="description">
+      兵马俑始建于公元前246年，历时39年建成，1974年被农民打井时偶然发现。1987年列入世界文化遗产，成为中国古代辉煌文明的金字名片。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page greatwall-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/greatwall-history.jpg" class="history-img" alt="长城历史复原图">
+      <img src="images/greatwall-modern.jpg" class="modern-img" alt="长城现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张照片，泛黄的色调诉说着往昔，在荒芜的山峦间蜿蜒，尽显历史的厚重与寂寥 。第二张照片里，长城在秋日斑斓的山色中盘踞，宛如一条灵动的墨龙，在这绚烂色彩里重焕生机。</p>
+      <p>从过去的孤寂沧桑，到如今的壮美秀丽，长城不仅是砖石垒就的防御工事，更是一部镌刻在大地上的史书。它见证了金戈铁马的岁月，抵御过外敌的入侵；也亲历着时代的变迁，在和平年代成为了民族精神的象征。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>万里长城 <span class="year">西周至明</span></h2>
+    <p class="description">
+      万里长城是中国古代重要的军事防御工程，西起甘肃嘉峪关，东至辽宁虎山，总长约21196公里，是世界上最长的人造建筑。长城以城墙为主体，结合城障、烽燧、关隘，形成了完整的防御体系。
+    </p>
+    <p class="description">
+      长城始建于西周时期（“烽火戏诸侯”典故源于此），秦统一后连接战国长城，明朝达到修筑高峰。1987年列入世界文化遗产，被誉为“世界中古七大奇迹之一”。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page forbidden-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/forbidden-history.jpg" class="history-img" alt="故宫历史复原图">
+      <img src="images/forbidden-modern.jpg" class="modern-img" alt="故宫现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张照片，以黑白色调呈现的古建筑，飞檐翘角间，透着往昔的庄重与典雅，无声诉说着岁月的故事 。第二张照片，是蓝天白云下的故宫，金黄色的琉璃瓦熠熠生辉，开阔的广场上，游人如织，更显雄浑壮阔。</p>
+      <p>从昔日的皇家禁地、九五之尊，
+        到今日的文化殿堂、世界遗产，紫禁城见证了中华文明的辉煌与传承，
+        在红墙黄瓦间，从皇权象征变为文化瑰宝，诉说着中华文明的博大精深。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>北京故宫 <span class="year">公元1420年</span></h2>
+    <p class="description">
+      北京故宫旧称紫禁城，是明清两代皇家宫殿，位于北京中轴线中心，占地面积72万平方米，有宫殿70余座、房屋9000余间，是世界上现存规模最大、保存最完整的木质结构古建筑之一。
+    </p>
+    <p class="description">
+      故宫始建于1406年（明永乐四年），1420年建成，先后居住过24位皇帝。建筑布局严格遵循“中轴对称”原则，象征皇权至高无上。1987年列入世界文化遗产。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page potala-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/potala-history.jpg" class="history-img" alt="布达拉宫历史复原图">
+      <img src="images/potala-modern.jpg" class="modern-img" alt="布达拉宫现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是过去带着岁月沧桑感、黑白影像里的布达拉宫，第二张是如今在蓝天映衬下，色彩明艳、气势恢宏的布达拉宫。</p>
+      <p>从昔日的雪域圣殿、佛教圣地，到今日的世界遗产、文化瑰宝，布达拉宫见证了藏传佛教的传承与发展，
+        在高原之巅，从宗教中心变为文化象征，诉说着雪域文明的独特魅力。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>布达拉宫 <span class="year">公元631年</span></h2>
+    <p class="description">
+      布达拉宫位于西藏拉萨市红山之巅，是世界上海拔最高的宫殿群，海拔3700米，占地36万平方米。宫殿依山而建，主楼高117米，共13层，融合了藏式碉楼、汉式宫殿和佛教建筑风格。
+    </p>
+    <p class="description">
+      布达拉宫始建于吐蕃王朝松赞干布时期（公元7世纪），为迎娶文成公主而建，后经多次重建扩建。宫内珍藏大量壁画、佛像、佛经，是藏文化的集大成者。1994年列入世界文化遗产。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page huangshan-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/huangshan-history.jpg" class="history-img" alt="黄山历史图">
+      <img src="images/huangshan-modern.jpg" class="modern-img" alt="黄山现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是古代文人墨客登临黄山、吟诗作画的雅致场景，第二张是如今游客如织、缆车穿梭的现代景象。</p>
+      <p>从昔日的文人雅集、诗画传世，到今日的旅游胜地、世界遗产，黄山见证了中华文化的传承与发展，
+        在奇松怪石间，从文人圣地变为自然瑰宝，诉说着中华文明的山水情怀。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>黄山 <span class="year">自然奇观·古已有之</span></h2>
+    <p class="description">
+      黄山位于安徽省黄山市，以“奇松、怪石、云海、温泉”四绝闻名，被誉为“天下第一奇山”。主峰莲花峰海拔1864米，山体由花岗岩构成，历经亿万年地质运动形成独特地貌。
+    </p>
+    <p class="description">
+      黄山自古就是文人墨客的游历胜地，徐霞客曾两游黄山，留下传世游记；历代题刻达200余处。1990年列入世界文化与自然双遗产，是中国第一个同时获得两项遗产称号的景区。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page westlake-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/westlake-history.jpg" class="history-img" alt="西湖历史图">
+      <img src="images/westlake-modern.jpg" class="modern-img" alt="西湖现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是古代西湖上文人泛舟、吟诗作对的雅致场景，第二张是如今游人如织、现代都市环绕的繁华景象。</p>
+      <p>从昔日的文人雅集、诗画传世，到今日的旅游胜地、世界遗产，西湖见证了中华文化的传承与发展，
+        在湖光山色间，从文人圣地变为文化瑰宝，诉说着中华文明的江南情怀。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>杭州西湖 <span class="year">古名钱塘湖·千年胜景</span></h2>
+    <p class="description">
+      西湖位于浙江省杭州市中心，三面环山，一面濒城，湖面面积6.38平方公里。以“断桥残雪、苏堤春晓、平湖秋月”等“西湖十景”闻名，是中国最具文化底蕴的湖泊。
+    </p>
+    <p class="description">
+      西湖的历史可追溯至新石器时代，唐宋时期达到鼎盛：白居易、苏轼任杭州知州时修建的白堤、苏堤，成为千古佳话；许仙与白娘子的传说更让西湖充满浪漫色彩。2011年列入世界文化遗产。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page suzhou-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/suzhou-history.jpg" class="history-img" alt="苏州园林历史图">
+      <img src="images/suzhou-modern.jpg" class="modern-img" alt="苏州园林现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是古代苏州园林中主人品茶赏花、文人雅集的精致场景，第二张是如今游人如织、文化传承的现代景象。</p>
+      <p>从昔日的私家园林、文人雅集，到今日的世界遗产、文化瑰宝，苏州园林见证了江南文化的传承与发展，
+        在亭台楼阁间，从私家花园变为文化象征，诉说着中华文明的园林艺术。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>苏州园林 <span class="year">春秋至明清</span></h2>
+    <p class="description">
+      苏州园林是中国江南古典园林的代表，现保存完整的有60余处，以拙政园、留园、狮子林、环秀山庄最为著名。其核心是“虽由人作，宛自天开”，通过叠山、理水、建筑、花木，模拟自然山水意境。
+    </p>
+    <p class="description">
+      苏州园林始于春秋时期（吴王阖闾的离宫），宋代趋于成熟，明清达到鼎盛，是士大夫“寄情山水”思想的物质载体。1997年，拙政园等4座园林列入世界文化遗产。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page shaolin-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/shaolin-history.jpg" class="history-img" alt="少林寺历史图">
+      <img src="images/shaolin-modern.jpg" class="modern-img" alt="少林寺现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是过去建筑古朴、透着禅意与庄严的少林寺，第二张是如今香火旺盛、武学文化传承不息的少林寺。</p>
+      <p>从昔日的禅宗祖庭、武学圣地，到今日的世界遗产、文化瑰宝，少林寺见证了中华武术与佛教文化的传承与发展，
+        在古刹钟声中，从宗教圣地变为文化象征，诉说着中华文明的武学精神。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>少林寺 <span class="year">公元495年</span></h2>
+    <p class="description">
+      少林寺位于河南省登封市嵩山，是中国佛教禅宗祖庭，也是少林武术的发源地，有“天下第一名刹”之称。寺院依山而建，现存建筑包括常住院、塔林、初祖庵等，其中塔林有历代高僧墓塔230余座。
+    </p>
+    <p class="description">
+      少林寺始建于北魏太和十九年（495年），为安置印度高僧跋陀而建；达摩祖师在此面壁九年，创立禅宗。少林武术融合佛教禅理，形成独特体系，被誉为“天下功夫出少林”。2010年列入世界文化遗产。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+<div class="page site-page jiuzhaigou-page">
+  <div class="site-left">
+    <div class="time-slider-container">
+      <img src="images/jiuzhaigou-history.jpg" class="history-img" alt="九寨沟历史图">
+      <img src="images/jiuzhaigou-modern.jpg" class="modern-img" alt="九寨沟现代照片">
+      <div class="slider-control">
+        <div class="slider"></div>
+        <span>拖动滑块穿越时空</span>
+      </div>
+    </div>
+    <div class="slider-description">
+      <p>看，第一张是过去景致原始、尽显自然本真的九寨沟，第二张是如今湖水斑斓、游客沉醉于自然之美的九寨沟。</p>
+      <p>从昔日的世外桃源、人间仙境，到今日的世界遗产、自然瑰宝，九寨沟见证了自然生态的珍贵与保护，
+        在山水之间，从原始秘境变为生态典范，诉说着中华文明的自然情怀。</p>
+    </div>
+  </div>
+  <div class="site-right">
+    <h2>九寨沟 <span class="year">自然遗产·人间仙境</span></h2>
+    <p class="description">
+      九寨沟位于四川省阿坝州，是长江水系嘉陵江上游白水江源头的一条大支沟，以高山湖泊（海子）、瀑布、钙化滩流为主要景观，因沟内有树正、荷叶等九个藏族村寨而得名。
+    </p>
+    <p class="description">
+      九寨沟的地质景观形成于第四纪冰川时期，海子水质清澈，能见度达30米，呈现出蓝、绿、青等奇幻色彩，被誉为“童话世界”。1992年列入世界自然遗产，是中国第一个以保护自然风景为主要目的的自然保护区。
+    </p>
+    <div class="data-card">
+      <h3>年度游客量统计（10万人次）</h3>
+      <canvas class="visitor-chart"></canvas>
+    </div>
+  </div>
+</div>
+    <!-- 5. 封底页 -->
+    <div class="page backcover-page">
+      <div class="backcover-content">
+        <h2>后记</h2>
+        <p>
+          这本《古迹寻址》手帐，记录了中华大地十大古迹的时空之旅。从敦煌莫高窟的飞天壁画，到西安兵马俑的千军万马；从万里长城的雄关漫道，到紫禁城的红墙黄瓦；从布达拉宫的雪域圣殿，到黄山的奇松怪石；从西湖的湖光山色，到苏州园林的亭台楼阁；从少林寺的禅武合一，到九寨沟的人间仙境——每一处古迹都是历史的见证者，每一帧画面都诉说着文明的传承。
+        </p>
+        <p>
+          通过时空滑块的对比，我们看到了古迹的过去与现在：昔日的庄严与今日的繁华，历史的厚重与现代的活力。这些跨越千年的瑰宝，承载着中华民族的智慧与精神，见证着文明的兴衰与传承。保护文物，就是保护人类文明的记忆；传承文化，就是延续民族的血脉与灵魂。
+        </p>
+        <p>
+          愿这些古迹在时光中永远闪耀，愿中华文明在传承中生生不息。让我们在古今对望中，感受历史的温度，触摸文明的脉搏，在时空的褶皱里，书写属于我们这个时代的文化篇章。
+        </p>
+        <p style="margin-top: 30px; font-style: italic;">
+          —— 2025年 于时空褶皱处
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局翻页按钮 -->
+  <button class="prev-btn">← 上一页</button>
+  <button class="next-btn">下一页 →</button>
+
+  <!-- 引入JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>

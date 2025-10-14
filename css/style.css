@@ -1,0 +1,534 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 页面基础样式 */
+body {
+  background-color: #f5f1e6; /* 米白色背景 */
+  background-image: url('../images/paper-texture7.jpg'); /* 纸张纹理（需自行准备） */
+  background-size: cover;
+  font-family: 'Noto Serif SC', serif; /* 正文用思源宋体 */
+  color: #333;
+  min-height: 100vh;
+  overflow: hidden; /* 禁止页面滚动 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+
+/* 标题字体（马善政手写体） */
+h1, h2, h3 {
+  font-family: 'Ma Shan Zheng', cursive;
+  color: #5d4037; /* 深棕色 */
+}
+
+/* 手帐容器（整体） */
+.journal-container {
+  width: 80%; /* 增加宽度 */
+  max-width: 1000px; /* 增加最大宽度 */
+  height: 600px; /* 增加高度 */
+  position: relative;
+  perspective: 1500px; /* 3D翻页效果 */
+  margin: 70px auto 30px; /* 确保水平居中，并整体下移 */
+}
+
+/* 单个页面通用样式 */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.6); /* 半透明白色背景 */
+  border: 1px solid rgba(215, 204, 200, 0.4); /* 半透明边框 */
+  border-radius: 5px;
+  padding: 35px; /* 增加内边距 */
+  box-shadow: 0 0 15px rgba(0,0,0,0.08); /* 减少阴影 */
+  transform-origin: center left; /* 左侧为翻页轴 */
+  transition: all 0.6s ease;
+  opacity: 0;
+  pointer-events: none; /* 隐藏时不可点击 */
+  overflow: auto; /* 内容超出时可滚动 */
+ /* 新增的隐藏滚动条样式 */
+  scrollbar-width: none; /* Firefox 浏览器 */
+  -ms-overflow-style: none; /* IE 和 Edge 浏览器 */
+}
+
+/* WebKit 内核浏览器（Chrome、Safari 等）隐藏滚动条 */
+.page::-webkit-scrollbar {
+  display: none;
+}
+/* 当前显示的页面 */
+.page.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: rotateY(0deg);
+  z-index: 10;
+}
+
+/* 未显示的页面（叠在后面） */
+.page:not(.active) {
+  transform: rotateY(-180deg);
+  z-index: 1;
+}.dunhuang-silhouette {
+  filter: drop-shadow(0 0 8px rgba(218, 165, 32, 0.6));
+}
+.cover-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.6); /* 半透明白色背景 */
+  border: 1px solid rgba(215, 204, 200, 0.4); /* 半透明边框 */
+  border-radius: 5px;
+  padding: 35px; /* 增加内边距 */
+  box-shadow: 0 0 15px rgba(0,0,0,0.08); /* 减少阴影 */
+}
+.cover-page h1 {
+  font-size: 7rem; /* 超大字体，从4.2rem增加到7rem */
+  margin-bottom: 30px;
+  text-shadow: 
+    3px 3px 0px #8b4513,     /* 主阴影 */
+    6px 6px 0px #654321,     /* 第二层阴影 */
+    9px 9px 20px rgba(0,0,0,0.4); /* 模糊阴影 */
+  color: #d4af37;             /* 古典金色 */
+  font-weight: 800;           /* 超粗字体 */
+  letter-spacing: 4px;        /* 增加字间距 */
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-align: center;
+  line-height: 1.1;           /* 紧凑行高 */
+  background: linear-gradient(45deg, #d4af37, #ffd700, #d4af37);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleShine 3s ease-in-out infinite;
+}
+/* 标题闪光动画 */
+@keyframes titleShine {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 鼠标悬停效果 */
+
+.cover-page h1:hover {
+  transform: scale(1.08) translateY(-5px);
+  text-shadow: 
+    3px 3px 0px #8b4513,
+    6px 6px 0px #654321,
+    9px 9px 30px rgba(212, 175, 55, 0.6);
+  animation-play-state: paused;
+}
+
+/* 点击交互效果 */
+.cover-page h1:active {
+  transform: scale(0.98); /* 点击时稍微缩小 */
+  color: #b8860b; /* 点击时变成深金色 */
+}
+
+/* 标题呼吸动画 */
+@keyframes titlePulse {
+  0%, 100% { 
+    transform: scale(1);
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.3), 0 0 20px rgba(139, 69, 19, 0.4);
+  }
+  50% { 
+    transform: scale(1.02);
+    text-shadow: 3px 3px 12px rgba(0,0,0,0.4), 0 0 25px rgba(139, 69, 19, 0.6);
+  }
+}
+
+
+
+.cover-page p {
+  font-size: 1.6rem;          /* 增大字体 */
+  color: #8b4513;             /* 深棕色 */
+  margin-bottom: 50px;
+  letter-spacing: 6px;        /* 增加字间距 */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  text-align: center;
+}
+
+/* 副标题悬停效果 */
+.cover-page p:hover {
+  color: #d4af37;
+  letter-spacing: 8px;
+  transform: translateY(-3px);
+}
+
+.cover-page p:hover::before,
+.cover-page p:hover::after {
+  width: 80px;
+  background: linear-gradient(90deg, transparent, #ffd700, transparent);
+}
+
+/* 副标题装饰线 */
+.cover-page p::before,
+.cover-page p::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #cd853f, transparent);
+}
+
+.cover-page p::before {
+  left: -60px;
+}
+
+.cover-page p::after {
+  right: -60px;
+}
+/* 翻页按钮样式 */
+.next-btn, .prev-btn {
+  background-color: #fadc81;
+  border: none;
+  padding: 12px 24px; /* 增加按钮尺寸 */
+  border-radius: 30px;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.3rem; /* 增加字体 */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: absolute; /* 绝对定位 */
+  bottom: 20px; /* 距离底部20px */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 添加阴影 */
+  font-weight: 600; /* 加粗 */
+}
+
+/* 上一页按钮 - 左下角 */
+.prev-btn {
+  left: 20px; /* 距离左边20px */
+}
+
+/* 下一页按钮 - 右下角 */
+.next-btn {
+  right: 20px; /* 距离右边20px */
+}
+
+.next-btn:hover, .prev-btn:hover {
+  background-color: #dadb82;
+  transform: scale(1.1) translateY(-3px); /* 放大并上移 */
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3); /* 增强阴影 */
+}
+
+
+
+/* 目录页样式 */
+.catalog-page {
+  background-image: url('../images/map-bg.png'); /* 目录地图背景（需自行准备） */
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(255,255,255,0.85);
+  background-blend-mode: overlay;
+}
+
+
+.catalog-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #5d4037;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.site-list {
+  list-style: none;
+  margin-top: 15px; /* 从30px减少到15px */
+}
+
+.site-list li {
+  display: flex;
+  align-items: center;
+  margin: 35px 0;
+  cursor: pointer;
+  transition: all 0.3s ease; /* 增强过渡效果 */
+  padding: 12px 18px; /* 添加内边距 */
+  border-radius: 12px; /* 圆角 */
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.3); /* 半透明背景 */
+  border: 1px solid rgba(139, 69, 19, 0.2); /* 淡边框 */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* 轻微阴影 */
+}
+
+.site-list li:hover {
+  transform: translateX(15px) scale(1.02); /* 增加移动距离和轻微放大 */
+  background-color: rgba(255, 255, 255, 0.5); /* 悬停时背景更不透明 */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* 增强阴影 */
+  border-color: rgba(139, 69, 19, 0.4); /* 悬停时边框更明显 */
+}
+
+.site-list li:active {
+  transform: translateX(8px) scale(0.98); /* 点击时轻微缩小 */
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.site-list li span {
+  font-size: 1.8rem;
+  color: #5d4037;
+  margin-right: 15px;
+  font-weight: 600;
+}
+
+.pin-icon {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.3s;
+}
+
+.site-list li:hover .pin-icon {
+  transform: rotate(10deg) scale(1.2);
+}
+
+/* 古迹内容页样式（左右分栏） */
+.site-page {
+  display: flex;
+  gap: 25px; /* 增加间距 */
+  padding: 25px; /* 增加内边距 */
+}
+
+.site-left, .site-right {
+  flex: 1; /* 左右各占一半宽度 */
+}
+
+/* 时空滑块容器 */
+.time-slider-container {
+  position: relative;
+  height: 400px; /* 增加图片高度 */
+  overflow: hidden;
+  border: 10px solid #fff; /* 增加边框 */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); /* 增加阴影 */
+  border-radius: 3px;
+}
+
+.history-img, .modern-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 图片自适应容器 */
+}
+
+.modern-img {
+  /* 初始只显示左半部分（历史图），右半部分为现代图 */
+  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+}
+
+.slider-control {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+.slider {
+  width: 80%;
+  height: 6px;
+  background-color: rgba(255,255,255,0.7);
+  margin: 0 auto 10px;
+  position: relative;
+  cursor: ew-resize;
+  border-radius: 3px;
+}
+
+.slider::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: var(--slider-position, 50%); /* 使用CSS变量，默认在中间 */
+  width: 20px;
+  height: 20px;
+  background-color: #ffe66a;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: left 0.1s ease; /* 添加平滑过渡 */
+}
+.slider-control span {
+  color: white;
+  background-color: rgba(0,0,0,0.5);
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* 滑块描述样式 */
+.slider-description {
+  margin-top: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.slider-description p {
+  color: #5d4037;
+  font-size: 0.85rem;
+  margin: 5px 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 8px 15px;
+  border-radius: 8px;
+  display: block;
+  text-align: left;
+  text-indent: 2em; /* 首行缩进两个字符 */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border: 1px solid rgba(215, 204, 200, 0.3);
+  max-width: 100%;
+}
+
+/* 右侧笔记区样式 */
+.site-right h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  border-left: 4px solid #d4af37;
+  padding-left: 15px;
+}
+
+.year {
+  font-size: 1rem;
+  color: #777;
+  margin-left: 10px;
+  font-family: 'Noto Serif SC', serif; /* 年代用正文字体 */
+}
+
+.description {
+  line-height: 1.8;
+  margin-bottom: 25px;
+  text-align: justify;
+}
+
+/* 数据卡片样式 */
+.data-card {
+  background-color: #f5f1e6;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.data-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #5d4037;
+}
+
+.visitor-chart {
+  width: 100%;
+  height: 180px;
+}
+
+/* 手帐便签样式 */
+.note {
+  background-color: #fff3e0;
+  padding: 20px;
+  border-radius: 5px;
+  transform: rotate(-1deg); /* 轻微倾斜 */
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  border-left: 5px solid #ffb74d;
+}
+
+.note p {
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* 封底页样式 */
+.backcover-page {
+  background-color: #f9f5eb;
+  padding: 60px 80px;
+}
+
+.backcover-page h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.backcover-page p {
+  line-height: 2;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* 翻页按钮样式 */
+.prev-btn, .next-btn {
+  display: block;
+}
+
+/* 响应式适配（手机屏幕） */
+@media (max-width: 768px) {
+  .journal-container {
+    height: 85vh; /* 手机上稍微增加高度 */
+    max-height: 600px;
+  }
+
+  .cover-page h1 {
+    /* 基础样式 */
+    font-size: 6rem;
+    margin-bottom: 25px;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.3), 0 0 20px rgba(139, 69, 19, 0.4);
+    color: #8b4513;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer; /* 鼠标悬停时显示手型 */
+    transition: all 0.3s ease; /* 平滑过渡 */
+  }
+  .cover-page h1:active {
+    transform: scale(0.98); /* 点击时稍微缩小 */
+    color: #b8860b; /* 点击时变成深金色 */
+  }
+  /* 鼠标悬停效果 */
+  .cover-page h1:hover {
+    transform: scale(1.05); /* 放大1.05倍 */
+    color: #d4af37; /* 悬停时变成金色 */
+    text-shadow: 3px 3px 12px rgba(0,0,0,0.4), 0 0 30px rgba(212, 175, 55, 0.6); /* 增强发光 */
+    letter-spacing: 3px; /* 增加字间距 */
+  }
+  .site-page {
+    flex-direction: column; /* 手机上改为上下布局 */
+  }
+
+  .time-slider-container {
+    height: 300px; /* 缩小图片高度 */
+  }
+
+  .backcover-page {
+    padding: 30px 20px;
+  }
+
+  /* 目录页响应式 */
+  .catalog-content {
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  .catalog-content h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .site-list {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .site-list li {
+    min-width: auto;
+    padding: 12px 15px;
+  }
+
+  .site-list li span {
+    font-size: 1.2rem;
+  }
+}
